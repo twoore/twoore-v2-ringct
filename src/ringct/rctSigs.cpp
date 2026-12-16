@@ -1291,6 +1291,20 @@ namespace rct {
           const bool bulletproof = is_rct_bulletproof(rv.type);
           const keyV &pseudoOuts = bulletproof ? rv.p.pseudoOuts : rv.pseudoOuts;
 
+          // Torsion-point check (Monero May 2017 RingCT inflation bug fix).
+          for (size_t i = 0; i < pseudoOuts.size(); i++) {
+            if (!isInMainSubgroup(pseudoOuts[i])) {
+              LOG_PRINT_L1("verRctSemanticsSimple: pseudoOuts[" << i << "] not in main subgroup");
+              return false;
+            }
+          }
+          for (size_t i = 0; i < rv.outPk.size(); i++) {
+            if (!isInMainSubgroup(rv.outPk[i].mask)) {
+              LOG_PRINT_L1("verRctSemanticsSimple: outPk[" << i << "].mask not in main subgroup");
+              return false;
+            }
+          }
+
           rct::keyV masks(rv.outPk.size());
           for (size_t i = 0; i < rv.outPk.size(); i++) {
             masks[i] = rv.outPk[i].mask;
@@ -1377,6 +1391,26 @@ namespace rct {
         tools::threadpool::waiter waiter;
 
         const keyV &pseudoOuts = bulletproof ? rv.p.pseudoOuts : rv.pseudoOuts;
+
+        // Torsion-point check (Monero May 2017 RingCT inflation bug fix).
+        for (size_t i = 0; i < pseudoOuts.size(); i++) {
+          if (!isInMainSubgroup(pseudoOuts[i])) {
+            LOG_PRINT_L1("verRctNonSemanticsSimple: pseudoOuts[" << i << "] not in main subgroup");
+            return false;
+          }
+        }
+        for (size_t i = 0; i < rv.mixRing.size(); i++) {
+          for (size_t j = 0; j < rv.mixRing[i].size(); j++) {
+            if (!isInMainSubgroup(rv.mixRing[i][j].dest)) {
+              LOG_PRINT_L1("verRctNonSemanticsSimple: mixRing[" << i << "][" << j << "].dest not in main subgroup");
+              return false;
+            }
+            if (!isInMainSubgroup(rv.mixRing[i][j].mask)) {
+              LOG_PRINT_L1("verRctNonSemanticsSimple: mixRing[" << i << "][" << j << "].mask not in main subgroup");
+              return false;
+            }
+          }
+        }
 
         const key message = get_pre_mlsag_hash(rv, hw::get_device("default"));
 
