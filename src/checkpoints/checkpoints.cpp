@@ -161,8 +161,13 @@ namespace cryptonote
 
   bool checkpoints::init_default_checkpoints(network_type nettype)
   {
-    // Twoore v2: no hardcoded checkpoints. Chain boots from genesis only.
+    if (nettype == MAINNET)
+    {
+      add_checkpoint(1000, "fa91a0624dfececd359f742188236c8889c6426cf6d7225a787117d1eec83a08");
+      add_checkpoint(2000, "cc9c7373c6533d7ecd34a622616a663182bfd6491a386d3a7a14bb913e11d126");
+      add_checkpoint(3000, "75175619c21e31f2558c4a16275ee578b25ee3a9f8dde90b065574d9e8a759b7");
+    }
     return true;
-}
+  }
 
 }  // namespace cryptonote
