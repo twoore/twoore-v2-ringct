@@ -100,7 +100,10 @@ static const struct {
   // 500 to preserve blocks 2-499 as real pre-CLSAG RingCT state. Number 14
   // chosen to avoid colliding with HF_VERSION_PER_BYTE_FEE=8 and
   // HF_VERSION_MIN_MIXIN_10=8 wallet branches.
-  { 14, 500, 0, 1900000001 }
+  { 14, 500, 0, 1900000001 },
+  // Fork 15: Torsion-point verification formalization (Monero 2017 inflation bug)
+  // Activated at height 7000. Blocks >= 7000 carry major_version 15.
+  { 15, 7000, 0, 1900000002 }
 };
 static const uint64_t mainnet_hard_fork_version_1_till = 1009826;
 
