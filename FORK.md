@@ -7,7 +7,7 @@ enabling undetectable inflation.
 ## Required action
 
 All v2 miners and nodes must upgrade to the patched binary before
-block height **4593**.
+block height **7000**.
 
 ## Upgrade instructions
 
@@ -19,3 +19,9 @@ block height **4593**.
 
     grep -n isInMainSubgroup src/ringct/rctSigs.cpp
     # must show 5 matches: 2 in verRctSemanticsSimple, 3 in verRctNonSemanticsSimple
+
+## Hard fork
+
+This fix is enforced by a hard fork at block height **7000** (fork version **15**).
+Blocks at height ≥ 7000 carry `major_version: 15`. Nodes running pre-fork code
+(version 14 max) will reject v15 blocks and be orphaned at height 7000.
