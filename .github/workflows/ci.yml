@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential cmake pkg-config git \
+            libboost-all-dev libssl-dev libzmq3-dev libunbound-dev libsodium-dev \
+            libminiupnpc-dev liblzma-dev libreadline-dev libldns-dev libexpat1-dev \
+            libgtest-dev libgpgme11-dev libnorm-dev libpgm-dev libhidapi-dev \
+            libusb-1.0-0-dev libprotobuf-dev protobuf-compiler libcurl4-openssl-dev
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF
+      - name: Build
+        run: cmake --build build -j2

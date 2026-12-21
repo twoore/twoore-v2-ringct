@@ -169,3 +169,13 @@ C4 is meant to provide a reusable optimal collaboration model for open source so
 - A new Contributor who makes a correct patch SHALL be invited to become a Maintainer.
 - Administrators MAY remove Maintainers who are inactive for an extended period of time, or who repeatedly fail to apply this process accurately.
 - Administrators SHOULD block or ban "bad actors" who cause stress and pain to others in the project. This should be done after public discussion, with a chance for all parties to speak. A bad actor is someone who repeatedly ignores the rules and culture of the project, who is needlessly argumentative or hostile, or who is offensive, and who is unable to self-correct their behavior when asked to do so by others.
+
+## Twoore-specific notes
+
+- License is BSD-3-Clause (see LICENSE; Monero/CryptoNote portions retain
+  their upstream headers).
+- CI: GitHub Actions workflow `ci.yml` builds the daemon for every PR/push.
+- Security findings: use private vulnerability reporting (SECURITY.md), not
+  public issues.
+- Hard-fork changes must be documented in FORK.md/ROADMAP.md and scheduled
+  with an explicit block height, as done for the torsion-point fix.

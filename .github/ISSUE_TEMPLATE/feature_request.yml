@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a change or improvement
+title: "[FEATURE] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Motivation
+      description: What problem does this solve for the chain or its users?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Behaviour, scope, compatibility impact (hard fork? consensus?)
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

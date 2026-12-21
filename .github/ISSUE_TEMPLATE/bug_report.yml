@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a defect in a twoore chain daemon/wallet/tooling
+title: "[BUG] "
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: Output of the daemon --version or the commit you tested
+    validations:
+      required: true
+  - type: dropdown
+    id: chain
+    attributes:
+      label: Chain
+      options: ["v1 (L1)", "v2 (RingCT)", "tooling / build", "other"]
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs observed behavior
+      description: What should happen, and what actually happened
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: 1. cmake -B build -DCMAKE_BUILD_TYPE=Release ... 2. run ... 3. observe
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (redact anything sensitive)
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Do not paste keys, seeds, passwords or node
+        identity material. For security findings use SECURITY.md reporting.

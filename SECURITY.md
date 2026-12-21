@@ -35,3 +35,10 @@ In scope: consensus, transactions, ring signatures, RingCT,
 key management, P2P protocol, wallet RPC, difficulty adjustment.
 
 Out of scope: user-side operational security.
+
+## Reporting vulnerabilities
+
+Report security issues **privately** through GitHub's private vulnerability
+reporting on this repository (Security -> Report a vulnerability) rather than
+in public issues. Maintainers will acknowledge and coordinate fixes; releases
+are signed with `twoore-signing-key.asc`.
