@@ -1,0 +1,39 @@
+name: upstream-tracker
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare upstream and alert
+        env:
+          GHTOK: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          TAG=$(curl -sL -H "Accept: application/vnd.github+json" https://api.github.com/repos/monero-project/monero/releases/latest \
+            | python3 -c "import json,sys;print(json.load(sys.stdin).get('tag_name',''))")
+          echo "latest upstream: ${TAG:-none}"
+          [ -n "$TAG" ] || exit 0
+          LOG=UPSTREAM-LOG.md
+          [ -f "$LOG" ] || touch "$LOG"
+          if grep -q "$TAG" "$LOG"; then echo "already tracked"; exit 0; fi
+          echo "- $TAG (checked $(date -u +%F)) - begin P0 backport review (SECURITY-BACKPORT-TRACKER.md)" >> "$LOG"
+          git config user.name "Twoore"
+          git config user.email "dev@twoore.invalid"
+          git add "$LOG" && git commit -m "upstream-tracker: Monero $TAG" -q && git push -q
+          TITLE="Upstream Monero $TAG released - P0 backport review"
+          EXIST=$(curl -s -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GHTOK" \
+            "https://api.github.com/repos/$REPO/issues?state=all&per_page=100" \
+            | python3 -c "import json,sys;print(1 if any(i['title']=='$TITLE' for i in json.load(sys.stdin)) else 0)")
+          if [ "$EXIST" = "0" ]; then
+            curl -s -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GHTOK" \
+              -H "Content-Type: application/json" \
+              -d "{\"title\":\"$TITLE\",\"body\":\"Monero released **$TAG**. Per the P0 tracker: diff (crypto, consensus, p2p, wallet), backport with CI green, testnet-verify, sign (twoore-signing-key.asc).\"}" \
+              "https://api.github.com/repos/$REPO/issues"
+          fi
