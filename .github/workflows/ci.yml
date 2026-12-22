@@ -21,6 +21,6 @@ jobs:
             libgtest-dev libgpgme11-dev libnorm-dev libpgm-dev libhidapi-dev \
             libusb-1.0-0-dev libprotobuf-dev protobuf-compiler libcurl4-openssl-dev
       - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DMANUAL_SUBMODULES=1 -DCMAKE_CXX_FLAGS=-Wno-implicit-fallthrough
       - name: Build
         run: cmake --build build -j2
